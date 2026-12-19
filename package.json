@@ -1,0 +1,15 @@
+{
+  "name": "radar-facturas-chile",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MVP B2B móvil-first para control de facturas y alertas de alzas de costos en gastronomía chilena (GitHub Pages + Google Apps Script + Gemini + Google Sheets).",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/unit/*.test.mjs",
+    "fixtures": "node tests/fixtures/generate-fixtures.mjs",
+    "serve": "python3 -m http.server 8080 --directory docs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

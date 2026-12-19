@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#14161A">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="Radar de Facturas y Costos para bares, cafés y restaurantes en Chile. Escanea facturas o PDFs del SII desde el celular y detecta alzas de insumos al instante.">
+  <title>Radar de Facturas y Costos — Gastronomía Chile</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23C2410C'/%3E%3Cpath d='M9 7v18l2.5-1.2L14 25l2-1.2L18 25l2.5-1.2L23 25V7l-2.5 1.2L18 7l-2 1.2L14 7l-2.5 1.2L9 7Z' fill='none' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/>
+            <path d="M8 8h8"/>
+            <path d="M8 12h5"/>
+            <path d="M15 15l2 2 3-4"/>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <h1 class="brand-title">Radar Costos</h1>
+          <p class="brand-subtitle" id="header-local-name">Local Demo · Chile</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="mode-chip" id="btn-toggle-mock" aria-pressed="true" title="Alternar modo simulación local">
+          <span class="mode-dot" aria-hidden="true"></span>
+          <span id="mode-chip-label">MOCK</span>
+        </button>
+        <button type="button" class="icon-btn" id="btn-open-settings" aria-label="Configurar conexión del local">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mock QA Scenario Bar (visible solo cuando Mock está activo) -->
+    <section class="mock-bar" id="mock-bar" aria-label="Escenarios de simulación local">
+      <div class="mock-bar-head">
+        <span class="mock-bar-title">Simulación local (sin Apps Script)</span>
+        <span class="mock-bar-hint">Elige escenario:</span>
+      </div>
+      <div class="scenario-pills" id="mock-scenario-pills" role="radiogroup" aria-label="Escenario Mock">
+        <button type="button" class="scenario-pill is-active" data-scenario="success" aria-checked="true" role="radio">Normal</button>
+        <button type="button" class="scenario-pill" data-scenario="price_alert" aria-checked="false" role="radio">Alza &gt;8%</button>
+        <button type="button" class="scenario-pill" data-scenario="needs_review" aria-checked="false" role="radio">Revisión</button>
+        <button type="button" class="scenario-pill" data-scenario="duplicate" aria-checked="false" role="radio">Duplicado</button>
+        <button type="button" class="scenario-pill" data-scenario="network_error" aria-checked="false" role="radio">Sin señal</button>
+      </div>
+    </section>
+
+    <!-- Inputs de archivo nativos accesibles -->
+    <input
+      id="input-camera"
+      class="sr-only"
+      type="file"
+      accept="image/*"
+      capture="environment"
+      aria-label="Sacar foto a factura con cámara trasera"
+    >
+    <input
+      id="input-file"
+      class="sr-only"
+      type="file"
+      accept="application/pdf,image/*"
+      aria-label="Seleccionar PDF del SII o foto de galería"
+    >
+
+    <!-- Área Principal Dinámica -->
+    <main class="app-main" id="app-main" aria-live="polite">
+      <!-- Estado 1: IDLE -->
+      <section class="view" id="view-idle" data-view="IDLE">
+        <div class="hero-card">
+          <div class="hero-kicker">Recepción en bodega y cocina</div>
+          <h2 class="hero-heading">Captura la factura y detecta alzas al instante</h2>
+          <p class="hero-body">
+            Comprime la foto en tu celular, extrae ítems en CLP, guarda en Google Sheets y te avisa si un proveedor subió el precio más de <strong id="idle-threshold-label">8%</strong>.
+          </p>
+          <div class="hero-specs">
+            <span class="spec-tag">JPG ≤ 1600px</span>
+            <span class="spec-tag">PDF SII directo</span>
+            <span class="spec-tag">Cuadratura ±$50</span>
+          </div>
+        </div>
+
+        <div class="recent-section" id="recent-section">
+          <div class="section-head">
+            <h3 class="section-title">Últimas cargas del turno</h3>
+            <button type="button" class="link-btn" id="btn-clear-recent" hidden>Limpiar</button>
+          </div>
+          <div class="recent-list" id="recent-list"></div>
+        </div>
+      </section>
+
+      <!-- Estado 2: PREVIEW -->
+      <section class="view" id="view-preview" data-view="PREVIEW" hidden>
+        <div class="panel-card">
+          <div class="panel-head">
+            <div>
+              <span class="eyebrow">Paso 1 de 2 · Vista previa</span>
+              <h2 class="panel-title" id="preview-title">Documento listo para enviar</h2>
+            </div>
+            <button type="button" class="text-btn" id="btn-cancel-preview">Cambiar</button>
+          </div>
+
+          <div class="preview-stage" id="preview-stage">
+            <img id="preview-image" class="preview-image" alt="Vista previa de factura comprimida" hidden>
+            <div id="preview-pdf-card" class="pdf-preview-box" hidden>
+              <div class="pdf-badge">PDF SII</div>
+              <p class="pdf-filename" id="preview-pdf-name">documento.pdf</p>
+              <p class="pdf-note">Lectura directa de texto y tablas tributarias sin pérdida de calidad.</p>
+            </div>
+          </div>
+
+          <dl class="compression-metrics" id="compression-metrics">
+            <div class="metric-cell">
+              <dt>Formato</dt>
+              <dd id="metric-format" class="mono">JPEG</dd>
+            </div>
+            <div class="metric-cell">
+              <dt>Peso optimizado</dt>
+              <dd id="metric-size" class="mono">—</dd>
+            </div>
+            <div class="metric-cell">
+              <dt>Resolución</dt>
+              <dd id="metric-dims" class="mono">—</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- Estado 3: PROCESSING -->
+      <section class="view" id="view-processing" data-view="PROCESSING" hidden>
+        <div class="panel-card processing-card">
+          <div class="radar-spinner" aria-hidden="true">
+            <div class="spinner-ring"></div>
+            <div class="spinner-core"></div>
+          </div>
+          <h2 class="processing-title" id="processing-title">Analizando documento…</h2>
+          <p class="processing-sub" id="processing-subtitle">Esto toma normalmente entre 4 y 9 segundos.</p>
+
+          <ol class="step-tracker" id="processing-steps">
+            <li class="step-item is-done" data-step="1">
+              <span class="step-bullet" aria-hidden="true"></span>
+              <span>Archivo optimizado y huella anti-duplicado</span>
+            </li>
+            <li class="step-item is-active" data-step="2">
+              <span class="step-bullet" aria-hidden="true"></span>
+              <span>Leyendo ítems, IVA e ILA con IA</span>
+            </li>
+            <li class="step-item" data-step="3">
+              <span class="step-bullet" aria-hidden="true"></span>
+              <span>Comparando precios históricos y guardando</span>
+            </li>
+          </ol>
+
+          <div class="elapsed-chip mono" id="processing-timer">0.0 s</div>
+        </div>
+      </section>
+
+      <!-- Estado 4: RESULT (Éxito / Alertas / Revisión / Duplicado) -->
+      <section class="view" id="view-result" data-view="RESULT" hidden>
+        <div id="result-container" class="result-stack"></div>
+      </section>
+
+      <!-- Estado 5: ERROR -->
+      <section class="view" id="view-error" data-view="ERROR" hidden>
+        <div class="panel-card error-card" role="alert">
+          <div class="status-icon status-icon--error" aria-hidden="true">!</div>
+          <h2 class="error-title" id="error-title">No pudimos enviar la factura</h2>
+          <p class="error-message" id="error-message">La señal falló antes de recibir respuesta del servidor.</p>
+          <p class="error-preserved" id="error-preserved">Tu archivo optimizado sigue guardado en memoria: no necesitas volver a tomar la foto.</p>
+          <div class="error-code mono" id="error-code" hidden></div>
+        </div>
+      </section>
+
+      <!-- Estado 6: SETTINGS / SETUP -->
+      <section class="view" id="view-settings" data-view="SETTINGS" hidden>
+        <form class="panel-card settings-form" id="settings-form" novalidate>
+          <div class="panel-head">
+            <div>
+              <span class="eyebrow">Conexión del local</span>
+              <h2 class="panel-title">Configurar Google Apps Script</h2>
+            </div>
+            <button type="button" class="text-btn" id="btn-close-settings">Cerrar</button>
+          </div>
+
+          <div class="switch-row">
+            <div>
+              <div class="switch-title">Modo Simulación (Mock local)</div>
+              <div class="switch-desc">Prueba todo el flujo sin conectar Apps Script ni gastar cuota IA.</div>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="field-mock-enabled">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="field-local-label">Nombre del local o estación</label>
+            <input type="text" id="field-local-label" class="field-input" placeholder="Ej. Barra Principal · Providencia" maxlength="40" autocomplete="off">
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="field-webapp-url">URL Web App (Google Apps Script)</label>
+            <input type="url" id="field-webapp-url" class="field-input mono" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off" spellcheck="false">
+            <span class="field-hint">Solo URLs de <code>script.google.com</code>. Jamás ingreses claves de Gemini aquí.</span>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="field-access-token">Token de acceso del local (ACCESS_TOKEN)</label>
+            <input type="password" id="field-access-token" class="field-input mono" placeholder="Pega el token generado en Apps Script" autocomplete="off" spellcheck="false">
+            <span class="field-hint">Se guarda solo en este dispositivo (<code>localStorage</code>) y se valida en el servidor.</span>
+          </div>
+
+          <div class="settings-feedback" id="settings-feedback" hidden></div>
+
+          <div class="settings-actions">
+            <button type="button" class="btn btn-secondary" id="btn-test-connection">Probar conexión</button>
+            <button type="submit" class="btn btn-primary" id="btn-save-settings">Guardar ajustes</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <!-- Bottom Thumb-Zone Action Dock -->
+    <footer class="thumb-dock" id="thumb-dock">
+      <!-- Acciones para IDLE -->
+      <div class="dock-group" data-dock="IDLE">
+        <button type="button" class="btn btn-primary btn-capture" id="btn-take-photo">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+            <circle cx="12" cy="13" r="4"/>
+          </svg>
+          <span>Sacar foto a factura</span>
+        </button>
+        <button type="button" class="btn btn-secondary" id="btn-pick-file">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="12" y1="18" x2="12" y2="12"/>
+            <polyline points="9 15 12 12 15 15"/>
+          </svg>
+          <span>Subir PDF SII o galería</span>
+        </button>
+      </div>
+
+      <!-- Acciones para PREVIEW -->
+      <div class="dock-group" data-dock="PREVIEW" hidden>
+        <button type="button" class="btn btn-primary" id="btn-send-invoice">
+          <span>Analizar y guardar</span>
+        </button>
+      </div>
+
+      <!-- Acciones para PROCESSING -->
+      <div class="dock-group" data-dock="PROCESSING" hidden>
+        <button type="button" class="btn btn-primary" id="btn-processing-locked" disabled>
+          <span>Procesando factura…</span>
+        </button>
+      </div>
+
+      <!-- Acciones para RESULT -->
+      <div class="dock-group" data-dock="RESULT" hidden>
+        <button type="button" class="btn btn-primary" id="btn-scan-another">
+          <span>Escanear otra factura</span>
+        </button>
+      </div>
+
+      <!-- Acciones para ERROR -->
+      <div class="dock-group" data-dock="ERROR" hidden>
+        <button type="button" class="btn btn-primary" id="btn-retry-send">
+          <span>Reintentar envío</span>
+        </button>
+        <button type="button" class="btn btn-ghost" id="btn-error-home">
+          <span>Elegir otro archivo</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

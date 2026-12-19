@@ -1,0 +1,66 @@
+{
+  "factura_licores_ila_cuadrada": {
+    "calidad_lectura": {
+      "es_documento_tributario": true,
+      "nivel_legibilidad": "ALTA",
+      "campos_dudosos_o_ilegibles": []
+    },
+    "emisor": {
+      "rut_proveedor": "76.123.456-0",
+      "razon_social": "Comercializadora Andina Bebidas SpA"
+    },
+    "documento": {
+      "tipo_documento": "FACTURA_ELECTRONICA",
+      "codigo_sii": 33,
+      "folio": "00091044",
+      "fecha_emision": "2026-12-18",
+      "precios_detalle_incluyen_iva": false
+    },
+    "items": [
+      {
+        "descripcion_original": "PISCO MISTRAL 35° CAJA 12X750ML",
+        "nombre_normalizado": "Pisco Mistral 35°",
+        "categoria_sugerida": "Licores y Destilados",
+        "cantidad_facturada": 1,
+        "unidad_medida": "CAJA",
+        "razonamiento_empaque": "Caja 12x750ml = 12 * 0.75L = 9 LITRO",
+        "detalle_empaque": "12x750ml",
+        "factor_empaque": 9,
+        "unidad_base": "LITRO",
+        "precio_unitario_facturado_clp": 101250,
+        "descuento_linea_clp": 0,
+        "subtotal_linea_clp": 101250,
+        "es_exento": false,
+        "legibilidad_item": "ALTA"
+      }
+    ],
+    "totales_documento": {
+      "monto_neto_clp": 101250,
+      "monto_exento_clp": 0,
+      "descuento_global_clp": 0,
+      "iva_19_clp": 19238,
+      "impuestos_adicionales_detalle": [
+        {
+          "nombre": "ILA Destilados",
+          "tasa_pct": 31.5,
+          "monto_clp": 31894
+        }
+      ],
+      "impuestos_adicionales_total_clp": 31894,
+      "monto_total_clp": 152382
+    },
+    "verificacion_matematica": {
+      "suma_subtotales_items_clp": 101250,
+      "base_esperada_items_clp": 101250,
+      "diferencia_items_vs_base_clp": 0,
+      "total_recalculado_tributario_clp": 152382,
+      "diferencia_total_tributario_clp": 0,
+      "explicacion_cuadratura": "Suma de ítems $101.250 coincide exactamente con Neto; Neto + IVA 19% + ILA 31.5% = $152.382."
+    },
+    "evaluacion_final": {
+      "requiere_revision": false,
+      "motivos_revision": ["IMPUESTO_ADICIONAL_DETECTADO"],
+      "observaciones_ia": ""
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Radar de Facturas y Costos",
+  "short_name": "Radar Costos",
+  "description": "Captura facturas y boletas en cocina o bodega y detecta alzas de precios de insumos en segundos.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F5F2EB",
+  "theme_color": "#14161A",
+  "lang": "es-CL"
+}
