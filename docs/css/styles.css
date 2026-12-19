@@ -92,6 +92,9 @@ body {
   min-height: 100dvh;
   max-width: 480px;
   margin: 0 auto;
+  padding-top: max(16px, env(safe-area-inset-top));
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
   background-color: var(--bg-canvas);
   display: flex;
   flex-direction: column;
@@ -99,14 +102,29 @@ body {
   box-shadow: 0 0 0 1px var(--border-hairline);
 }
 
-/* Header compacto */
+/* Fondo fijo de la zona segura superior iOS (hora, notch/Dynamic Island y batería) */
+.app-shell::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  height: calc(max(16px, env(safe-area-inset-top)) + 1px);
+  background: var(--bg-dark);
+  z-index: 35;
+  pointer-events: none;
+}
+
+/* Header compacto anclado siempre debajo de la zona segura de iOS */
 .app-header {
   position: sticky;
-  top: 0;
-  z-index: 30;
-  height: 60px;
-  padding: 0 16px;
-  background: rgba(20, 22, 26, 0.97);
+  top: max(16px, env(safe-area-inset-top));
+  z-index: 36;
+  min-height: 52px;
+  padding: 4px 16px 10px;
+  background: var(--bg-dark);
   color: var(--ink-inverse);
   display: flex;
   align-items: center;
